@@ -16,3 +16,5 @@
 - 纯前端实现（HTML + CSS + JavaScript），无需后端服务器，打开浏览器即可运行。
 - 界面文字全部使用通俗中文，关键科学名词附带英文标注。
 - 页面适配电脑和 iPad 屏幕，配色清新活泼，适合青少年阅读。
+
+## 5. Status: Draft Ready for Lesson 4
