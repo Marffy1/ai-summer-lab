@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>细胞大探险：植物细胞 vs 动物细胞</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔬</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top-bar">
+    <div class="brand">
+      <span class="brand-icon" aria-hidden="true">🔬</span>
+      <div>
+        <h1>细胞大探险</h1>
+        <p class="subtitle">植物细胞 vs 动物细胞 · 互动科普实验室</p>
+      </div>
+    </div>
+
+    <nav class="mode-switch" aria-label="模式切换">
+      <button id="btn-explore" class="mode-btn active" type="button" aria-pressed="true">
+        🔍 探索模式
+      </button>
+      <button id="btn-quiz" class="mode-btn" type="button" aria-pressed="false">
+        🏆 挑战模式
+      </button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- ==================== 探索模式 ==================== -->
+    <section id="explore-view" class="explore-layout" aria-label="细胞结构探索模式">
+      <div class="stage-card">
+        <div class="stage-header">
+          <p class="stage-tip">👆 点击任意细胞结构（虚线代表「仅部分物种有/学术有分歧」）</p>
+          <span id="explore-progress" class="progress-pill">已探索 0 / 13</span>
+        </div>
+
+        <!-- 内联 SVG：左侧植物细胞 + 右侧动物细胞 -->
+        <svg id="cell-diagram" viewBox="0 0 880 500" role="img" aria-label="植物细胞与动物细胞对比互动图解">
+          <defs>
+            <linearGradient id="bg-plant-cyto" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#dcfce7" />
+              <stop offset="100%" stop-color="#bbf7d0" />
+            </linearGradient>
+            <linearGradient id="bg-animal-cyto" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fef3c7" />
+              <stop offset="100%" stop-color="#fde68a" />
+            </linearGradient>
+            <linearGradient id="bg-vacuole" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#7dd3fc" />
+              <stop offset="100%" stop-color="#38bdf8" />
+            </linearGradient>
+            <radialGradient id="bg-nucleus" cx="35%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#c084fc" />
+              <stop offset="100%" stop-color="#7e22ce" />
+            </radialGradient>
+          </defs>
+
+          <!-- 标题与分隔线 -->
+          <text x="225" y="34" text-anchor="middle" class="svg-cell-title plant-title">🌿 植物细胞 (Plant Cell)</text>
+          <line x1="440" y1="22" x2="440" y2="465" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 6" />
+          <text x="655" y="34" text-anchor="middle" class="svg-cell-title animal-title">🐾 动物细胞 (Animal Cell)</text>
+
+          <!-- ==================== 左侧：植物细胞 ==================== -->
+          <g id="plant-cell">
+            <!-- 1. 细胞壁（植物专属） -->
+            <g id="plant-cell-wall" class="organelle" data-organelle="cell-wall" tabindex="0" role="button" aria-label="植物细胞壁 Cell Wall">
+              <rect x="35" y="58" width="380" height="370" rx="54" fill="#15803d" stroke="#166534" stroke-width="4" />
+            </g>
+
+            <!-- 2. 细胞质（共有） -->
+            <g id="plant-cytoplasm" class="organelle" data-organelle="cytoplasm" tabindex="0" role="button" aria-label="植物细胞质 Cytoplasm">
+              <rect x="61" y="84" width="328" height="318" rx="34" fill="url(#bg-plant-cyto)" />
+            </g>
+
+            <!-- 3. 细胞膜（共有） -->
+            <g id="plant-cell-membrane" class="organelle" data-organelle="cell-membrane" tabindex="0" role="button" aria-label="植物细胞膜 Cell Membrane">
+              <rect x="57" y="80" width="336" height="326" rx="38" fill="none" stroke="#eab308" stroke-width="9" />
+            </g>
+
+            <!-- 4. 中央大液泡（成熟植物专属） -->
+            <g id="plant-vacuole" class="organelle" data-organelle="central-vacuole" tabindex="0" role="button" aria-label="中央大液泡 Central Vacuole">
+              <path d="M185,205 C195,180 295,182 315,215 C332,248 326,320 292,340 C255,360 182,350 170,312 C160,278 175,230 185,205 Z"
+                    fill="url(#bg-vacuole)" fill-opacity="0.82" stroke="#0284c7" stroke-width="3" />
+              <path d="M206,208 Q242,194 274,205" fill="none" stroke="#e0f2fe" stroke-width="4.5" stroke-linecap="round" opacity="0.85" />
+              <text x="248" y="275" text-anchor="middle" class="svg-part-label light">大液泡</text>
+            </g>
+
+            <!-- 5. 细胞核（共有） -->
+            <g id="plant-nucleus" class="organelle" data-organelle="nucleus" tabindex="0" role="button" aria-label="植物细胞核 Nucleus">
+              <circle cx="128" cy="148" r="32" fill="url(#bg-nucleus)" stroke="#581c87" stroke-width="3" />
+              <circle cx="123" cy="144" r="10" fill="#4c1d95" />
+              <circle cx="119" cy="140" r="3" fill="#e9d5ff" />
+              <text x="128" y="194" text-anchor="middle" class="svg-part-label">细胞核</text>
+            </g>
+
+            <!-- 6. 内质网（共有：围绕细胞核的折叠膜管） -->
+            <g id="plant-er" class="organelle" data-organelle="er" tabindex="0" role="button" aria-label="植物内质网 Endoplasmic Reticulum">
+              <rect x="164" y="114" width="42" height="68" rx="12" fill="transparent" />
+              <path d="M168,122 C180,126 180,140 168,144 C182,148 182,164 168,170" fill="none" stroke="#0284c7" stroke-width="4.5" stroke-linecap="round" />
+              <path d="M180,118 C194,124 194,142 180,148 C194,154 194,168 180,174" fill="none" stroke="#0369a1" stroke-width="4.5" stroke-linecap="round" />
+              <path d="M192,124 C203,130 203,144 192,150 C203,156 203,166 192,172" fill="none" stroke="#0ea5e9" stroke-width="4" stroke-linecap="round" />
+              <text x="194" y="110" text-anchor="middle" class="svg-part-label">内质网</text>
+            </g>
+
+            <!-- 7. 核糖体（共有：蛋白质合成小圆点） -->
+            <g id="plant-ribosome" class="organelle" data-organelle="ribosome" tabindex="0" role="button" aria-label="植物核糖体 Ribosome">
+              <circle cx="258" cy="134" r="24" fill="transparent" />
+              <circle cx="244" cy="128" r="4.5" fill="#92400e" />
+              <circle cx="258" cy="122" r="4.5" fill="#b45309" />
+              <circle cx="270" cy="130" r="4.5" fill="#92400e" />
+              <circle cx="250" cy="142" r="4.5" fill="#b45309" />
+              <circle cx="264" cy="144" r="4.5" fill="#92400e" />
+              <circle cx="276" cy="142" r="4" fill="#b45309" />
+              <text x="260" y="164" text-anchor="middle" class="svg-part-label">核糖体</text>
+            </g>
+
+            <!-- 8. 高尔基体（共有：叠层扁平囊） -->
+            <g id="plant-golgi" class="organelle" data-organelle="golgi" tabindex="0" role="button" aria-label="植物高尔基体 Golgi Apparatus">
+              <rect x="82" y="220" width="60" height="48" rx="12" fill="transparent" />
+              <path d="M90,230 Q112,222 134,230" fill="none" stroke="#db2777" stroke-width="6" stroke-linecap="round" />
+              <path d="M86,242 Q112,233 138,242" fill="none" stroke="#ec4899" stroke-width="6" stroke-linecap="round" />
+              <path d="M92,254 Q112,246 132,254" fill="none" stroke="#f472b6" stroke-width="6" stroke-linecap="round" />
+              <circle cx="142" cy="232" r="3.5" fill="#db2777" />
+              <circle cx="84" cy="252" r="3.5" fill="#f472b6" />
+              <text x="112" y="276" text-anchor="middle" class="svg-part-label">高尔基体</text>
+            </g>
+
+            <!-- 9. 线粒体（共有） -->
+            <g id="plant-mitochondria" class="organelle" data-organelle="mitochondria" tabindex="0" role="button" aria-label="植物线粒体 Mitochondria">
+              <g transform="translate(116, 340) rotate(-18)">
+                <rect x="-25" y="-12" width="50" height="24" rx="12" fill="#fb923c" stroke="#c2410c" stroke-width="2.5" />
+                <path d="M-16,0 L-10,-6 L-4,6 L2,-6 L8,6 L15,0" fill="none" stroke="#fff7ed" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              </g>
+              <text x="116" y="374" text-anchor="middle" class="svg-part-label">线粒体</text>
+            </g>
+
+            <!-- 10. 叶绿体（植物绿色部位专属） -->
+            <g id="plant-chloroplast" class="organelle" data-organelle="chloroplast" tabindex="0" role="button" aria-label="叶绿体 Chloroplast">
+              <g transform="translate(332, 134) rotate(20)">
+                <ellipse cx="0" cy="0" rx="28" ry="15" fill="#22c55e" stroke="#15803d" stroke-width="2.5" />
+                <line x1="-14" y1="-4" x2="14" y2="-4" stroke="#dcfce7" stroke-width="2.5" stroke-linecap="round" />
+                <line x1="-10" y1="2" x2="12" y2="2" stroke="#dcfce7" stroke-width="2.5" stroke-linecap="round" />
+                <line x1="-12" y1="7" x2="8" y2="7" stroke="#dcfce7" stroke-width="2" stroke-linecap="round" />
+              </g>
+              <g transform="translate(330, 360) rotate(-18)">
+                <ellipse cx="0" cy="0" rx="26" ry="14" fill="#22c55e" stroke="#15803d" stroke-width="2.5" />
+                <line x1="-12" y1="-3" x2="12" y2="-3" stroke="#dcfce7" stroke-width="2.5" stroke-linecap="round" />
+                <line x1="-9" y1="3" x2="10" y2="3" stroke="#dcfce7" stroke-width="2.5" stroke-linecap="round" />
+              </g>
+              <text x="332" y="168" text-anchor="middle" class="svg-part-label">叶绿体</text>
+            </g>
+
+            <!-- 11. 中心体（虚线半透明：仅低等植物有，高等植物通常没有） -->
+            <g id="plant-centrosome" class="organelle conditional" data-organelle="centrosome" tabindex="0" role="button" aria-label="植物中心体（低等植物特有）Centrosome">
+              <circle cx="354" cy="212" r="20" fill="#fef08a" fill-opacity="0.45" stroke="#ca8a04" stroke-width="2" stroke-dasharray="4 3" />
+              <rect x="345" y="202" width="7" height="16" rx="2" fill="#eab308" stroke="#a16207" stroke-width="1.5" stroke-dasharray="3 2" />
+              <rect x="351" y="211" width="16" height="7" rx="2" fill="#eab308" stroke="#a16207" stroke-width="1.5" stroke-dasharray="3 2" />
+              <text x="354" y="246" text-anchor="middle" class="svg-part-label muted">中心体(虚)</text>
+            </g>
+
+            <!-- 12. 溶酶体（虚线半透明：植物细胞存在学术分歧，通常由大液泡兼职） -->
+            <g id="plant-lysosome" class="organelle conditional" data-organelle="lysosome" tabindex="0" role="button" aria-label="植物溶酶体（存在分歧）Lysosome">
+              <circle cx="354" cy="288" r="17" fill="#fda4af" fill-opacity="0.45" stroke="#e11d48" stroke-width="2.2" stroke-dasharray="4 3" />
+              <circle cx="349" cy="284" r="2.5" fill="#be123c" />
+              <circle cx="359" cy="286" r="2.5" fill="#be123c" />
+              <circle cx="354" cy="294" r="2.5" fill="#be123c" />
+              <text x="354" y="320" text-anchor="middle" class="svg-part-label muted">溶酶体(虚)</text>
+            </g>
+          </g>
+
+          <!-- ==================== 右侧：动物细胞 ==================== -->
+          <g id="animal-cell">
+            <!-- 1. 细胞质（共有） -->
+            <g id="animal-cytoplasm" class="organelle" data-organelle="cytoplasm" tabindex="0" role="button" aria-label="动物细胞质 Cytoplasm">
+              <path d="M655,70 C765,66 838,142 834,244 C830,350 752,418 648,414 C544,410 474,342 478,238 C482,134 552,74 655,70 Z"
+                    fill="url(#bg-animal-cyto)" />
+            </g>
+
+            <!-- 2. 细胞膜（共有，动物细胞最外层） -->
+            <g id="animal-cell-membrane" class="organelle" data-organelle="cell-membrane" tabindex="0" role="button" aria-label="动物细胞膜 Cell Membrane">
+              <path d="M655,70 C765,66 838,142 834,244 C830,350 752,418 648,414 C544,410 474,342 478,238 C482,134 552,74 655,70 Z"
+                    fill="none" stroke="#f97316" stroke-width="11" />
+            </g>
+
+            <!-- 3. 细胞核（共有） -->
+            <g id="animal-nucleus" class="organelle" data-organelle="nucleus" tabindex="0" role="button" aria-label="动物细胞核 Nucleus">
+              <circle cx="642" cy="236" r="42" fill="url(#bg-nucleus)" stroke="#581c87" stroke-width="3" />
+              <circle cx="635" cy="230" r="14" fill="#4c1d95" />
+              <circle cx="630" cy="225" r="3.5" fill="#e9d5ff" />
+              <text x="642" y="294" text-anchor="middle" class="svg-part-label">细胞核</text>
+            </g>
+
+            <!-- 4. 内质网（共有：紧贴细胞核左侧） -->
+            <g id="animal-er" class="organelle" data-organelle="er" tabindex="0" role="button" aria-label="动物内质网 Endoplasmic Reticulum">
+              <rect x="556" y="196" width="44" height="76" rx="12" fill="transparent" />
+              <path d="M594,202 C580,208 580,224 594,230 C578,236 578,256 594,264" fill="none" stroke="#0284c7" stroke-width="4.5" stroke-linecap="round" />
+              <path d="M581,200 C567,208 567,226 581,234 C567,242 567,258 581,268" fill="none" stroke="#0369a1" stroke-width="4.5" stroke-linecap="round" />
+              <path d="M568,208 C557,216 557,230 568,238 C557,246 557,258 568,264" fill="none" stroke="#0ea5e9" stroke-width="4" stroke-linecap="round" />
+              <text x="568" y="190" text-anchor="middle" class="svg-part-label">内质网</text>
+            </g>
+
+            <!-- 5. 中心体（动物细胞普遍拥有：实线） -->
+            <g id="animal-centrosome" class="organelle" data-organelle="centrosome" tabindex="0" role="button" aria-label="动物中心体 Centrosome">
+              <circle cx="646" cy="132" r="21" fill="#fef08a" fill-opacity="0.7" stroke="#ca8a04" stroke-width="2" />
+              <rect x="637" y="122" width="7" height="17" rx="2" fill="#eab308" stroke="#a16207" stroke-width="1.6" />
+              <rect x="643" y="131" width="17" height="7" rx="2" fill="#eab308" stroke="#a16207" stroke-width="1.6" />
+              <text x="646" y="166" text-anchor="middle" class="svg-part-label">中心体</text>
+            </g>
+
+            <!-- 6. 核糖体（共有） -->
+            <g id="animal-ribosome" class="organelle" data-organelle="ribosome" tabindex="0" role="button" aria-label="动物核糖体 Ribosome">
+              <circle cx="728" cy="138" r="24" fill="transparent" />
+              <circle cx="714" cy="130" r="4.5" fill="#92400e" />
+              <circle cx="728" cy="124" r="4.5" fill="#b45309" />
+              <circle cx="742" cy="132" r="4.5" fill="#92400e" />
+              <circle cx="720" cy="144" r="4.5" fill="#b45309" />
+              <circle cx="734" cy="146" r="4.5" fill="#92400e" />
+              <circle cx="746" cy="144" r="4" fill="#b45309" />
+              <text x="728" y="168" text-anchor="middle" class="svg-part-label">核糖体</text>
+            </g>
+
+            <!-- 7. 溶酶体（动物细胞普遍拥有：实线） -->
+            <g id="animal-lysosome" class="organelle" data-organelle="lysosome" tabindex="0" role="button" aria-label="动物溶酶体 Lysosome">
+              <circle cx="764" cy="232" r="19" fill="#fb7185" stroke="#be123c" stroke-width="2.5" />
+              <circle cx="758" cy="227" r="3" fill="#fff1f2" />
+              <circle cx="770" cy="229" r="3" fill="#fff1f2" />
+              <circle cx="763" cy="239" r="3" fill="#fff1f2" />
+              <text x="764" y="268" text-anchor="middle" class="svg-part-label">溶酶体</text>
+            </g>
+
+            <!-- 8. 高尔基体（共有） -->
+            <g id="animal-golgi" class="organelle" data-organelle="golgi" tabindex="0" role="button" aria-label="动物高尔基体 Golgi Apparatus">
+              <rect x="612" y="328" width="62" height="46" rx="12" fill="transparent" />
+              <path d="M620,338 Q642,330 664,338" fill="none" stroke="#db2777" stroke-width="6" stroke-linecap="round" />
+              <path d="M616,350 Q642,341 668,350" fill="none" stroke="#ec4899" stroke-width="6" stroke-linecap="round" />
+              <path d="M622,362 Q642,354 662,362" fill="none" stroke="#f472b6" stroke-width="6" stroke-linecap="round" />
+              <circle cx="672" cy="340" r="3.5" fill="#db2777" />
+              <circle cx="614" cy="360" r="3.5" fill="#f472b6" />
+              <text x="642" y="386" text-anchor="middle" class="svg-part-label">高尔基体</text>
+            </g>
+
+            <!-- 9. 线粒体（共有） -->
+            <g id="animal-mitochondria" class="organelle" data-organelle="mitochondria" tabindex="0" role="button" aria-label="动物线粒体 Mitochondria">
+              <g transform="translate(556, 134) rotate(-30)">
+                <rect x="-25" y="-12" width="50" height="24" rx="12" fill="#fb923c" stroke="#c2410c" stroke-width="2.5" />
+                <path d="M-16,0 L-10,-6 L-4,6 L2,-6 L8,6 L16,0" fill="none" stroke="#fff7ed" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              </g>
+              <g transform="translate(746, 336) rotate(26)">
+                <rect x="-25" y="-12" width="50" height="24" rx="12" fill="#fb923c" stroke="#c2410c" stroke-width="2.5" />
+                <path d="M-16,0 L-10,-6 L-4,6 L2,-6 L8,6 L16,0" fill="none" stroke="#fff7ed" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              </g>
+              <text x="746" y="370" text-anchor="middle" class="svg-part-label">线粒体</text>
+            </g>
+
+            <!-- 10. 小液泡（虚线半透明：仅部分动物细胞有明显小液泡） -->
+            <g id="animal-vacuole" class="organelle conditional" data-organelle="small-vacuole" tabindex="0" role="button" aria-label="动物小液泡（部分细胞有）Small Vacuole">
+              <circle cx="536" cy="322" r="15" fill="url(#bg-vacuole)" fill-opacity="0.5" stroke="#0284c7" stroke-width="2.2" stroke-dasharray="4 3" />
+              <circle cx="564" cy="336" r="11" fill="url(#bg-vacuole)" fill-opacity="0.5" stroke="#0284c7" stroke-width="2.2" stroke-dasharray="4 3" />
+              <text x="548" y="364" text-anchor="middle" class="svg-part-label muted">小液泡(虚)</text>
+            </g>
+          </g>
+
+          <!-- 底部提示标语 -->
+          <text x="225" y="468" text-anchor="middle" class="svg-footnote">实线：典型植物细胞标配 ｜ 虚线：仅低等植物有或存在分歧</text>
+          <text x="655" y="468" text-anchor="middle" class="svg-footnote">实线：典型动物细胞标配 ｜ 虚线：仅部分动物细胞明显存在</text>
+        </svg>
+
+        <div class="legend-bar">
+          <span class="legend-item"><i class="dot plant-only"></i>植物专属：细胞壁 / 叶绿体 / 大液泡</span>
+          <span class="legend-item"><i class="dot shared"></i>双方共有：细胞膜 / 质 / 核 / 内质网 / 核糖体 / 高尔基体 / 线粒体</span>
+          <span class="legend-item"><i class="dot conditional-dot"></i>虚线半透明：部分物种有或学术有分歧</span>
+        </div>
+      </div>
+
+      <!-- 右侧科普讲解卡片 -->
+      <aside id="info-card" class="info-card" aria-live="polite">
+        <div id="info-placeholder" class="info-placeholder">
+          <div class="placeholder-emoji">🧬</div>
+          <h2>点一点左边的细胞吧！</h2>
+          <p>点击任意细胞器，这里会立刻弹出：</p>
+          <ul>
+            <li>✅ 它是专属、共有，还是「部分有/有分歧」</li>
+            <li>🗣️ 一看就懂的大白话中文讲解</li>
+            <li>🔤 必背英文科学术语</li>
+            <li>💡 超形象的生活比喻</li>
+          </ul>
+        </div>
+
+        <div id="info-content" class="info-content hidden">
+          <div class="info-top">
+            <span id="info-badge" class="badge"></span>
+            <button id="btn-speak" class="speak-btn" type="button" title="语音朗读讲解">
+              🔊 听一听
+            </button>
+          </div>
+          <h2 id="info-title" class="info-title"></h2>
+          <p id="info-en" class="info-en"></p>
+
+          <div class="info-block">
+            <h3>📖 大白话讲解</h3>
+            <p id="info-desc"></p>
+          </div>
+
+          <div class="info-block metaphor-box">
+            <h3>💡 生活比喻</h3>
+            <p id="info-metaphor"></p>
+          </div>
+
+          <div class="info-block compare-box">
+            <h3>⚖️ 植物 vs 动物关键区别</h3>
+            <p id="info-diff"></p>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ==================== 挑战模式 ==================== -->
+    <section id="quiz-view" class="quiz-layout hidden" aria-label="细胞知识闯关测验">
+      <div class="quiz-card">
+        <div class="quiz-header">
+          <span id="quiz-progress" class="progress-pill">第 1 / 3 题</span>
+          <span id="quiz-score" class="score-pill">当前得分：0 分</span>
+        </div>
+
+        <div id="quiz-body">
+          <p id="quiz-scenario" class="quiz-scenario"></p>
+          <h2 id="quiz-question" class="quiz-question"></h2>
+          <div id="quiz-options" class="quiz-options"></div>
+
+          <div id="quiz-feedback" class="quiz-feedback hidden">
+            <p id="feedback-title" class="feedback-title"></p>
+            <p id="feedback-text" class="feedback-text"></p>
+            <button id="btn-next-question" class="primary-btn" type="button">下一题 →</button>
+          </div>
+        </div>
+
+        <div id="quiz-result" class="quiz-result hidden">
+          <div id="result-emoji" class="result-emoji">🎉</div>
+          <h2 id="result-title"></h2>
+          <p id="result-score-text" class="result-score-text"></p>
+          <p id="result-comment" class="result-comment"></p>
+          <div class="result-actions">
+            <button id="btn-restart-quiz" class="primary-btn" type="button">🔄 再随机挑战 3 题</button>
+            <button id="btn-back-explore" class="secondary-btn" type="button">🔍 回到细胞图复习</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
