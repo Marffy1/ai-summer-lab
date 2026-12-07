@@ -96,6 +96,7 @@ def main():
         # 👇 TODO 2A（间隔复习第 6 课 429 限流防护！）：
         # 为了防止批量循环调 API 太快撞上 429 Too Many Requests，
         # 请在这里加一行代码，让程序每次循环后暂停休息 1 秒钟（提示：上面已 import time）
+        time.sleep(1)
 
 
     # 导出为标准 CSV（COMP5310 实战避坑：用 utf-8-sig 防止 Excel/Numbers 打开中文乱码！）
