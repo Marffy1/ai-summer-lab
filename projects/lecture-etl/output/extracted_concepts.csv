@@ -1,0 +1,8 @@
+﻿source_pdf,page_range,topic_category,term_en,term_cn,difficulty,exam_summary,quiz_question
+Topic13-Multi-Linear-Regression-slides.pdf,P1-P3,回归分析,Simple Linear Regression,简单线性回归,2,研究单个自变量与因变量之间线性关系的统计方法，是多元线性回归的基础。,简单线性回归模型中包含几个自变量？
+Topic13-Multi-Linear-Regression-slides.pdf,P1-P3,回归分析,Multiple Linear Regression,多元线性回归,4,通过引入多个自变量来预测和解释因变量的变化，比简单线性回归更能反映复杂的现实情况。,为什么在实际应用中经常需要使用多元线性回归而不是简单线性回归？
+Topic13-Multi-Linear-Regression-slides.pdf,P4-P6,统计与回归,Pearson's correlation coefficient,皮尔逊相关系数,3,衡量两个变量线性关联的方向和强度，具有平移、正缩放不变性且对换变量不影响结果。,如果将所有自变量x乘以-2，皮尔逊相关系数的大小和符号会发生什么变化？
+Topic13-Multi-Linear-Regression-slides.pdf,P4-P6,统计与回归,Regression line,回归直线,4,通过估计截距b0和斜率b1拟合自变量与因变量关系的直线，斜率由相关系数和标准差共同决定。,已知样本均值和标准差，如何利用相关系数直接计算回归直线的斜率？
+Topic13-Multi-Linear-Regression-slides.pdf,P4-P6,统计与回归,Residual,残差,3,真实观测值与回归模型预测值之间的差值，用于评估模型的拟合优度。,残差的物理意义是什么？它和总体标准差的符号有什么区别？
+Topic13-Multi-Linear-Regression-slides.pdf,P7-P9,模型评估,Homoscedasticity,同方差性,3,残差图中的散点应当是随机分布的，且其方差不随自变量位置的变化而改变，这是检验线性模型适用性的关键。,如果在残差图中发现散点的波动范围随着自变量增大而呈喇叭状扩散，这违反了线性回归的什么假设？
+Topic13-Multi-Linear-Regression-slides.pdf,P7-P9,核心指标,Coefficient of Determination,决定系数,4,决定系数（$r^2$）表示回归模型能够解释的因变量变异比例，计算公式为 $1 - SSE/SST$，数值介于 0 到 1 之间。,如果一个简单线性回归模型的决定系数 $r^2 = 0.85$，这说明模型能够解释因变量多少比例的变异？
