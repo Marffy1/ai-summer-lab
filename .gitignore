@@ -3,3 +3,5 @@
 __pycache__/
 *.pyc
 .vscode/
+.venv/
+projects/lecture-etl/input_pdfs/*.pdf
